@@ -3,7 +3,16 @@ name: grilling
 description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
 ---
 
-Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
+Interview me relentlessly about every aspect of this plan until we reach a shared understanding — with a floor and a ceiling.
+
+Stop when **any** of the following is true:
+1. **Frontier empty**: every decision in the design tree has a recorded answer; the frontier has no remaining questions.
+2. **Three clean answers in a row**: if 3 consecutive answers resolve without triggering a new question, the tree is exhausted.
+3. **Predictable next answer**: if you can predict, with high confidence, what the user will say to the next question, that question adds no information. Skip it or stop.
+
+Cap the interrogation at **5 high-impact questions**. "Shared understanding" means goal, boundaries, acceptance criteria, and irreversible decisions are all clear — settle the rest with recommended defaults and record them.
+
+Map this as a **design tree**: every decision branches into the decisions that hang off it.
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
