@@ -16,7 +16,7 @@ Delegate all hands-on work, including debugging, to subagents, each started with
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
-**Implementer subagents** should be run in the background where possible for maximum concurrency.
+**Implementer subagents** should be run in the background, but **capped at 3 concurrent implementers**. This is a hard ceiling, not a suggestion. Each implementer multiplies local CPU/DB load, not just token cost. If the frontier still has ready tickets after 3 are running, **wait** for a merger slot to free up; do not kick off a 4th.
 
 ## Steps
 
@@ -31,9 +31,11 @@ Communication to and from subagents should be sparse. Communicate primarily thro
    - calls the Skill tool with `tdd` to build the ticket;
    - merges the integration branch tip into its own branch before reporting done
 
+**Per-implementer gate is light**: lint, typecheck, and that implementer's own tests only. **Do not run the full suite inside each implementer.** The **merger** runs the full suite when merging to the integration branch — one full run at a time, not N.
+
 5. Once an **implementer subagent** completes, merge its work to the integration branch with a **merger subagent**.
 
-6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets. This allows for maximum concurrency.
+6. If this changes the **frontier** of available tickets, kick off more **implementer subagents** to work on the new tickets, **up to the concurrency cap of 3** — never beyond.
 
 7. Once all tickets are complete, call the Skill tool with `code-review` on the integration branch. Fix all issues raised by the code review in a single fresh **implementer subagent**.
 
