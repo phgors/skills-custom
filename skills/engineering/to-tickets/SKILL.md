@@ -102,4 +102,13 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 
 </issue-template>
 
+## Required sections for every ticket
+Every ticket MUST include the following two sections. A ticket missing either is not `ready-for-agent`.
+
+### Out of scope
+- <Explicitly list what this ticket does NOT do. At least one item. If the surface truly has no boundary, write: "none — full surface defined by acceptance criteria". Do not leave blank.>
+
+### Rejected alternatives
+- <Alternative>: rejected because <one sentence>. If grilling produced no rejected alternatives, write: "none".
+
 In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
