@@ -1,3 +1,13 @@
+## Project Terms
+
+> Priority over generic terms below. Update inline as terms crystallise; do not batch.
+
+| Term | What it is | _Avoid_ |
+|---|---|---|
+| **Driver** | The unattended-run session role: spawns background agents, verifies landings, never implements. | orchestrator（那是 implement-spec） |
+| **Frontier** | Open tickets whose `Blocked by` are all resolved, lowest number first. Shared with `to-tickets` and `implement-spec` — do not redefine. | — |
+| **Landing verification** | Driver-side check after an agent reports done: ticket resolved + landing commit exists + build green. Failure → respawn once, then R5. | — |
+
 # Matt Pocock Skills
 
 A collection of agent skills (slash commands and behaviors) loaded by Claude Code. Skills are organized into buckets and consumed by per-repo configuration emitted by `/setup-matt-pocock-skills`.
