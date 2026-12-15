@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions "red-green-refactor", or wants integration tests.
+description: 'Use ONLY when the user explicitly asks for TDD, or when the change touches a high-risk area (protocol codec, crypto/auth, routing decisions, concurrent state machines, config migration). Otherwise, default to direct implementation with existing-test verification and, where no test covers the seam, a minimal regression test — not a red-green loop.'
 ---
 
 # Test-Driven Development
@@ -8,6 +8,11 @@ description: Test-driven development. Use when the user wants to build features 
 TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
+
+## Not the default
+TDD is **not** the default implementation path in this fork. The default path is direct implementation plus existing-test verification. TDD is opt-in for the high-risk areas listed in `description`.
+
+When TDD is not invoked, `implement` still requires a **regression hook**: if the changed seam has no existing test coverage, add one minimal regression test for that seam. Refactoring remains outside the red → green loop (see `code-review` skill).
 
 ## What a good test is
 
