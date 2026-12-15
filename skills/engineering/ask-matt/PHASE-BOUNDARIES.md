@@ -14,6 +14,8 @@ The **phase boundary** is the gap between two phases, and it is the only place t
 | **Subagent** | Send the task to its own context window and get a report back.     |
 | **`/compact`** | Compress this context and seed a fresh session with the summary.  |
 
+> **Clarification for implement**: `grilling → to-spec → to-tickets` is a valid **Continue** chain — these phases build on the same reasoning. But each `/implement` is an **independent phase** and should start from a fresh session with **only its ticket** as context. Do not carry the full grilling transcript into `/implement`. Each ticket is self-contained; the previous ticket's context is disposable.
+
 ## The tree
 
 Work top to bottom at the boundary. The first **yes** wins.
