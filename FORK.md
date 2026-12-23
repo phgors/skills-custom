@@ -1,7 +1,7 @@
 # FORK
 
-Baseline: `mattpocock/skills@v1.3.2`
-Synced via: `git rebase upstream/<new-tag>`，冲突按「策略段落优先、正文修复照收」解决。
+Baseline: `mattpocock/skills@688f28b` (upstream/main；最近稳定 tag 仍为 v1.3.2)
+Synced via: `git rebase upstream/main`（发布新 tag 时可改用 `upstream/<new-tag>`），冲突按「策略段落优先、正文修复照收」解决。
 
 ## Local policy commits
 
@@ -29,9 +29,7 @@ Synced via: `git rebase upstream/<new-tag>`，冲突按「策略段落优先、�
 
 ```bash
 git fetch upstream --tags
-git rebase upstream/<new-tag>
+git rebase upstream/main
 node scripts/check-frontmatter.mjs
 git push --force-with-lease
 ```
-
-> 基线 v1.3.2 尚未包含 `scripts/check-frontmatter.mjs`；该命令在上游脚本出现后生效，在此之前可跳过。
